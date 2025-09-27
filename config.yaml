@@ -1,0 +1,46 @@
+# Channel PNP Simulation Configuration
+
+# Simulation parameters
+simulation:
+  num_bins: 100
+  n_elements: 100
+  
+# Boundary conditions
+boundaries:
+  potential:
+    left: 0.0    # V
+    right: 0.1   # V
+  concentration:
+    left: 1000.0  # mM
+    right: 100.0  # mM
+
+# Physical constants (modify if needed)
+constants:
+  epsilon_r: 80  # Relative permittivity
+  z_ion: 2       # Ion valence (Ca2+)
+  D_ion: 7.92e-10  # Diffusion coefficient (m²/s)
+  temperature: 298.15  # K
+
+# File paths for different states
+states:
+  unbound:
+    pdb_file: "CAC.pdb"
+    charge_file: "topol.top"
+    description: "Channel without drug"
+  
+  bound:
+    pdb_file: "CAC_drug.pdb"
+    charge_file: "topol_drug.top"
+    description: "Channel with drug bound"
+
+# Alternative naming schemes (uncomment if needed)
+# states:
+#   apo:
+#     pdb_file: "channel_apo.pdb"
+#     charge_file: "charges_apo.top"
+#     description: "Apo channel"
+#   
+#   holo:
+#     pdb_file: "channel_holo.pdb" 
+#     charge_file: "charges_holo.top"
+#     description: "Holo channel with ligand"
